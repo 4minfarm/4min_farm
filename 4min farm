@@ -1,0 +1,46 @@
+
+CREATE DATABASE IF NOT EXISTS peternakan;
+USE peternakan;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE ternak (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    jenis VARCHAR(50) NOT NULL,
+    jumlah INT DEFAULT 0,
+    tanggal_masuk DATE,
+    keterangan TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE pakan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_pakan VARCHAR(100) NOT NULL,
+    stok INT DEFAULT 0,
+    satuan VARCHAR(30),
+    harga DECIMAL(12,2) DEFAULT 0
+);
+
+CREATE TABLE kesehatan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ternak_id INT,
+    tanggal DATE,
+    keluhan TEXT,
+    tindakan TEXT,
+    FOREIGN KEY (ternak_id) REFERENCES ternak(id)
+);
+
+CREATE TABLE transaksi (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tanggal DATE,
+    jenis ENUM('pemasukan','pengeluaran'),
+    keterangan TEXT,
+    jumlah DECIMAL(12,2) NOT NULL
+);
