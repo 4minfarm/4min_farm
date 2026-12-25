@@ -38,8 +38,8 @@ input,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:7px;border:
 <button onclick="show('sehat')">💊 Kesehatan</button>
 <button onclick="show('pakan')">🌾 Persediaan Pakan</button>
 <button onclick="show('uang')">💰 Keuangan</button>
-<button onclick="show('laporan')">📊 Laporan</button>
-  <button onclick="show('anakan')">🐣 Data Anak Ayam</button>
+<button onclick="show('laporan')">📊 Laporan</button> 
+<button onclick="show('anakan')">🐣 Data Anak Ayam</button>
 </div>
 <section id="panel" class="panel">
 <h2>Selamat Datang!</h2>
@@ -59,8 +59,8 @@ sehat:['Catatan Kesehatan','ID Ayam','Keluhan','Pengobatan'],
 pakan:['Persediaan Pakan','Nama Pakan','Jumlah Stok','Satuan'],
 uang:['Keuangan','Keterangan','Jumlah Rupiah','Jenis Transaksi'],
 laporan:['Laporan Peternakan','Periode Laporan']
-};
 anakan:['Data Anak Ayam','ID Anak Ayam','Tanggal Menetas','ID Bapak','ID Induk Betina','Nomor Kandang'],
+  }
 let f=forms[menu];
 let html='<h2>'+f[0]+'</h2><form onsubmit="save(event,\''+menu+'\')">';
 for(let i=1;i<f.length;i++){
